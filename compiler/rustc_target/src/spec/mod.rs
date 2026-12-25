@@ -1541,6 +1541,10 @@ supported_targets! {
     ("msp430-none-elf", msp430_none_elf),
 
     ("rx-none-elf", rx_none_elf),
+    ("rxv1-none-elf", rxv1_none_elf),
+    ("rxv2f-none-elf", rxv2f_none_elf),
+    ("rxv3f-none-elf", rxv3f_none_elf),
+    ("rxv3fd-none-elf", rxv3fd_none_elf),
 
     ("aarch64_be-unknown-hermit", aarch64_be_unknown_hermit),
     ("aarch64-unknown-hermit", aarch64_unknown_hermit),
