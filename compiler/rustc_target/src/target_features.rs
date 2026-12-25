@@ -1069,6 +1069,22 @@ static AVR_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
     // tidy-alphabetical-end
 ];
 
+static RX_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
+    // tidy-alphabetical-start
+    ("dfpu", Stable, &[]),
+    // Denormals may be flushed to zero, as the FPU / DFPU do (FPSW.DN = 1):
+    // float and double arithmetic, compares and conversions then use them.
+    ("flush-denormals", Stable, &[]),
+    ("fpu", Stable, &[]),
+    // Linker relaxation hints (as GNU as -relax): lld shortens calls and
+    // symbol addresses.
+    ("relax", Stable, &[]),
+    ("rxv2", Stable, &[]),
+    ("rxv3", Stable, &["rxv2"]),
+    ("rxv3e", Stable, &["rxv3"]),
+    // tidy-alphabetical-end
+];
+
 const XTENSA_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
     ("bool", Unstable(sym::xtensa_target_feature), &[]),
     ("fp", Unstable(sym::xtensa_target_feature), &["bool", "coprocessor"]),
@@ -1126,6 +1142,7 @@ pub fn all_rust_features() -> impl Iterator<Item = (&'static str, Stability)> {
         SPARC_FEATURES,
         M68K_FEATURES,
         AVR_FEATURES,
+        RX_FEATURES,
     ]
     .into_iter()
     .flatten()
@@ -1160,6 +1177,7 @@ pub fn feature_to_arch_names(feature: &str) -> Vec<&'static str> {
     check_arch_feats!("sparc", SPARC_FEATURES);
     check_arch_feats!("m68k", M68K_FEATURES);
     check_arch_feats!("avr", AVR_FEATURES);
+    check_arch_feats!("rx", RX_FEATURES);
     arches.sort();
     arches.dedup();
     arches
@@ -1243,6 +1261,7 @@ impl Target {
             Arch::M68k => M68K_FEATURES,
             Arch::Avr => AVR_FEATURES,
             Arch::Xtensa => XTENSA_FEATURES,
+            Arch::Rx => RX_FEATURES,
             Arch::AmdGpu | Arch::Msp430 | Arch::SpirV | Arch::Other(_) => &[],
         }
     }
@@ -1279,7 +1298,7 @@ impl Target {
             Arch::CSky => CSKY_FEATURES_FOR_CORRECT_FIXED_LENGTH_VECTOR_ABI,
             // FIXME: for some tier3 targets, we are overly cautious and always give warnings
             // when passing args in vector registers.
-            Arch::Msp430 | Arch::SpirV | Arch::Xtensa | Arch::Other(_) => &[],
+            Arch::Msp430 | Arch::Rx | Arch::SpirV | Arch::Xtensa | Arch::Other(_) => &[],
         }
     }
 

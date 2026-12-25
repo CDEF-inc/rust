@@ -29,6 +29,22 @@ use crate::core::config::flags::Subcommand;
 use crate::core::config::{CompressDebuginfo, TargetSelection};
 use crate::core::session::{CLang, Session};
 use crate::utils::exec::{BootstrapCommand, command};
+/// The target to describe to cc-rs. CDEF-inc fork: cc-rs does not know the
+/// RX architecture and stops on the RX targets (`rx-none-elf`,
+/// `rxv1-none-elf`, `rxv2f-none-elf`, ...). No C code is built for them
+/// (compiler_builtins is Rust-only there: `optimized-compiler-builtins =
+/// false`), so a bare-metal target cc-rs knows stands in; the C compiler and
+/// archiver are the ones `bootstrap.toml` sets for the RX target.
+fn cc_rs_target(triple: &str) -> &str {
+    if is_rx_target(triple) { "msp430-none-elf" } else { triple }
+}
+
+/// Whether `triple` is one of the RX targets: `rx-none-elf` and the
+/// per-baseline `rxv*-none-elf`.
+fn is_rx_target(triple: &str) -> bool {
+    triple.strip_suffix("-none-elf").is_some_and(|arch| arch == "rx" || arch.starts_with("rxv"))
+}
+
 /// Creates and configures a new [`cc::Build`] instance for the given target.
 fn new_cc_build(sess: &Session, target: TargetSelection) -> cc::Build {
     let mut cfg = cc::Build::new();
@@ -38,7 +54,7 @@ fn new_cc_build(sess: &Session, target: TargetSelection) -> cc::Build {
         .debug(false)
         // We have to configure out_dir, otherwise flag_if_supported will not work
         .out_dir(sess.tempdir().join("cc-rs-out-dir"))
-        .target(&target.triple)
+        .target(cc_rs_target(&target.triple))
         .host(&sess.host_target.triple);
 
     match sess.config.compress_debuginfo(target) {

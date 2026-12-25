@@ -832,6 +832,21 @@
 //@ revisions: riscv64gc_unknown_nuttx_elf
 //@ [riscv64gc_unknown_nuttx_elf] compile-flags: --target riscv64gc-unknown-nuttx-elf
 //@ [riscv64gc_unknown_nuttx_elf] needs-llvm-components: riscv
+//@ revisions: rx_none_elf
+//@ [rx_none_elf] compile-flags: --target rx-none-elf
+//@ [rx_none_elf] needs-llvm-components: rx
+//@ revisions: rxv1_none_elf
+//@ [rxv1_none_elf] compile-flags: --target rxv1-none-elf
+//@ [rxv1_none_elf] needs-llvm-components: rx
+//@ revisions: rxv2f_none_elf
+//@ [rxv2f_none_elf] compile-flags: --target rxv2f-none-elf
+//@ [rxv2f_none_elf] needs-llvm-components: rx
+//@ revisions: rxv3f_none_elf
+//@ [rxv3f_none_elf] compile-flags: --target rxv3f-none-elf
+//@ [rxv3f_none_elf] needs-llvm-components: rx
+//@ revisions: rxv3fd_none_elf
+//@ [rxv3fd_none_elf] compile-flags: --target rxv3fd-none-elf
+//@ [rxv3fd_none_elf] needs-llvm-components: rx
 //@ revisions: xtensa_esp32_none_elf
 //@ [xtensa_esp32_none_elf] compile-flags: --target xtensa-esp32-none-elf
 //@ [xtensa_esp32_none_elf] needs-llvm-components: xtensa

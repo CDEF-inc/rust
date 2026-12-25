@@ -1315,6 +1315,10 @@ pub(super) fn emit_va_arg<'ll, 'tcx>(
             bx.va_arg(addr.immediate(), layout.llvm_type(bx.cx))
         }
 
+        // CDEF-inc fork: c-variadic definitions are stable on RX, still with
+        // LLVM's `va_arg`, which clang uses too.
+        Arch::Rx => bx.va_arg(addr.immediate(), layout.llvm_type(bx.cx)),
+
         Arch::Other(ref arch) => {
             std::assert_matches!(stability, CVariadicStatus::Unstable { .. });
 

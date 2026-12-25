@@ -37,6 +37,11 @@ pub struct Finder {
 const STAGE0_MISSING_TARGETS: &[&str] = &[
     // just a dummy comment so the list doesn't get onelined
     "aarch64-unknown-qtee",
+    "rx-none-elf",
+    "rxv1-none-elf",
+    "rxv2f-none-elf",
+    "rxv3f-none-elf",
+    "rxv3fd-none-elf",
 ];
 
 /// Minimum version threshold for libstdc++ required when using prebuilt LLVM

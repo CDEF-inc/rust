@@ -1540,6 +1540,12 @@ supported_targets! {
 
     ("msp430-none-elf", msp430_none_elf),
 
+    ("rx-none-elf", rx_none_elf),
+    ("rxv1-none-elf", rxv1_none_elf),
+    ("rxv2f-none-elf", rxv2f_none_elf),
+    ("rxv3f-none-elf", rxv3f_none_elf),
+    ("rxv3fd-none-elf", rxv3fd_none_elf),
+
     ("aarch64_be-unknown-hermit", aarch64_be_unknown_hermit),
     ("aarch64-unknown-hermit", aarch64_unknown_hermit),
     ("riscv64gc-unknown-hermit", riscv64gc_unknown_hermit),
@@ -1782,6 +1788,7 @@ crate::target_spec_enum! {
         PowerPC64 = "powerpc64",
         RiscV32 = "riscv32",
         RiscV64 = "riscv64",
+        Rx = "rx",
         S390x = "s390x",
         Sparc = "sparc",
         Sparc64 = "sparc64",
@@ -1819,6 +1826,7 @@ impl Arch {
             Self::PowerPC64 => sym::powerpc64,
             Self::RiscV32 => sym::riscv32,
             Self::RiscV64 => sym::riscv64,
+            Self::Rx => sym::rx,
             Self::S390x => sym::s390x,
             Self::Sparc => sym::sparc,
             Self::Sparc64 => sym::sparc64,
@@ -1840,7 +1848,7 @@ impl Arch {
             AArch64 | RiscV32 | RiscV64 => true,
             AmdGpu | Arm | Arm64EC | Avr | Bpf | CSky | Hexagon | LoongArch32 | LoongArch64
             | M68k | Mips | Mips32r6 | Mips64 | Mips64r6 | Msp430 | Nvptx64 | PowerPC
-            | PowerPC64 | S390x | Sparc | Sparc64 | SpirV | Wasm32 | Wasm64 | X86 | X86_64
+            | PowerPC64 | Rx | S390x | Sparc | Sparc64 | SpirV | Wasm32 | Wasm64 | X86 | X86_64
             | Xtensa | Other(_) => false,
         }
     }
@@ -2002,6 +2010,9 @@ crate::target_spec_enum! {
         ElfV2 = "elfv2",
         // AArch64
         Pauthtest = "pauthtest",
+        // RX: the calling convention of CC-RX (the default) or GNURX
+        Ccrx = "ccrx",
+        Gnu = "gnu",
 
         Unspecified = "",
     }
@@ -2127,6 +2138,10 @@ impl Target {
             Sparc | Avr | M68k | Msp430 => {
                 CVariadicStatus::Unstable { feature: sym::c_variadic_experimental_arch }
             }
+
+            // CDEF-inc fork: stable on RX. `va_arg` is LLVM's, as with clang;
+            // rx-rust's variadic-smoke checks it against GCC both ways.
+            Rx => CVariadicStatus::Stable,
 
             AArch64 | AmdGpu | Arm | Arm64EC | CSky | Hexagon | LoongArch32 | LoongArch64
             | Mips | Mips32r6 | Mips64 | Mips64r6 | Nvptx64 | PowerPC | PowerPC64 | RiscV32
@@ -3088,6 +3103,7 @@ impl Target {
             Arch::LoongArch32 => (Architecture::LoongArch32, None),
             Arch::LoongArch64 => (Architecture::LoongArch64, None),
             Arch::CSky => (Architecture::Csky, None),
+            Arch::Rx => (Architecture::Rx, None),
             Arch::Arm64EC => (Architecture::Aarch64, Some(object::SubArchitecture::Arm64EC)),
             Arch::AmdGpu
             | Arch::Nvptx64
