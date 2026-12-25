@@ -1,0 +1,52 @@
+error: invalid register `r0`: the stack pointer cannot be used as an operand for inline asm
+  --> $DIR/bad-reg.rs:20:18
+   |
+LL |         asm!("", out("r0") _);
+   |                  ^^^^^^^^^^^
+
+error: invalid register `sp`: the stack pointer cannot be used as an operand for inline asm
+  --> $DIR/bad-reg.rs:22:18
+   |
+LL |         asm!("", out("sp") _);
+   |                  ^^^^^^^^^^^
+
+error: invalid register `r0`: the stack pointer cannot be used as an operand for inline asm
+  --> $DIR/bad-reg.rs:24:18
+   |
+LL |         asm!("", in("r0") x);
+   |                  ^^^^^^^^^^
+
+error: invalid register class `freg`: unknown register class
+  --> $DIR/bad-reg.rs:37:26
+   |
+LL |         asm!("/* {} */", in(freg) x);
+   |                          ^^^^^^^^^^
+   |
+   = note: the following register classes are supported on this target: `reg`
+
+error: register `r1` conflicts with register `r1`
+  --> $DIR/bad-reg.rs:41:30
+   |
+LL |         asm!("", in("r1") x, in("r1") x);
+   |                  ----------  ^^^^^^^^^^ register `r1`
+   |                  |
+   |                  register `r1`
+
+error: type `i64` cannot be used with this register class
+  --> $DIR/bad-reg.rs:31:34
+   |
+LL |         asm!("/* {} */", in(reg) 0i64);
+   |                                  ^^^^
+   |
+   = note: register class `reg` supports these types: i8, i16, i32, f32
+
+error: type `f64` cannot be used with this register class
+  --> $DIR/bad-reg.rs:33:34
+   |
+LL |         asm!("/* {} */", in(reg) 0.0f64);
+   |                                  ^^^^^^
+   |
+   = note: register class `reg` supports these types: i8, i16, i32, f32
+
+error: aborting due to 7 previous errors
+
